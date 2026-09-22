@@ -10,6 +10,8 @@ import { useAuth } from "../../context/AuthContext";
 
 import "./Checkout.css";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 function Checkout() {
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -435,7 +437,7 @@ async function handleSubmit(event) {
                 <img
                   src={
                     item.image
-                      ? `http://127.0.0.1:8000${item.image}`
+                      ? `${API_URL}${item.image}`
                       : "/images/bread-placeholder.png"
                   }
                   alt={item.name}

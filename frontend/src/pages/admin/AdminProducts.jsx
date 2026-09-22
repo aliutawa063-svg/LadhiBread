@@ -10,6 +10,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import { getAdminProducts, deleteAdminProduct } from "../../services/api";
 import "./AdminProducts.css";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 function AdminProducts() {
 
   const [searchParams] = useSearchParams();
@@ -179,7 +181,7 @@ const matchesSearch =
                            src={
                               product.image.startsWith("http")
                                 ? product.image
-                                : `http://127.0.0.1:8000${product.image}`
+                                : `${API_URL}${product.image}`
                             }
                             alt={product.name}
                           />

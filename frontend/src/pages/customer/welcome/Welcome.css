@@ -30,7 +30,7 @@
 
   height: 76%;
 
-  background-image: url("http://127.0.0.1:8000/images/ladhibread-welcome.jpg");
+  background-image: url("/images/ladhibread-welcome.jpg");
   background-size: cover;
   background-position: center;
 

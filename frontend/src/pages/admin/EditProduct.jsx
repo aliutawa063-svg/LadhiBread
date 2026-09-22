@@ -8,6 +8,8 @@ import {
 } from "../../services/api";
 import "./AddProduct.css";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 function EditProduct() {
   const { productId } = useParams();
 const navigate = useNavigate();
@@ -253,7 +255,7 @@ if (error) {
                   src={
                     currentImage.startsWith("http")
                       ? currentImage
-                      : `http://127.0.0.1:8000${currentImage}`
+                      : `${API_URL}${currentImage}`
                   }
                   alt="Current product"
                   className="product-image-preview"

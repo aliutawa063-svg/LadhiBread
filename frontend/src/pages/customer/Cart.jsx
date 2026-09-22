@@ -7,6 +7,8 @@ import { useCart } from "../../context/CartContext";
 
 import "./Cart.css";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 function Cart() {
   const {
     cartItems,
@@ -87,7 +89,7 @@ function Cart() {
                     <img
                       src={
                         item.image
-                          ? `http://127.0.0.1:8000${item.image}`
+                          ? `${API_URL}${item.image}`
                           : "/images/bread-placeholder.png"
                       }
                       alt={item.name}
