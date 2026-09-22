@@ -1,0 +1,39 @@
+.search-wrapper {
+  margin: 18px 16px;
+
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 0 16px;
+
+  background: var(--white);
+
+  border: 1px solid var(--border);
+
+  border-radius: 14px;
+
+  color: var(--text-light);
+
+  box-shadow: var(--shadow-small);
+}
+
+.search-wrapper input {
+  width: 100%;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: var(--text-dark);
+
+  font-size: 13px;
+}
+
+.search-wrapper input::placeholder {
+  color: var(--text-light);
+}

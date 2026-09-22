@@ -1,0 +1,573 @@
+.admin-notifications-page {
+  min-height: 100vh;
+  background: var(--cream);
+}
+
+.admin-notifications-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 24px 50px;
+}
+
+/* HEADING */
+
+.admin-notifications-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.admin-notifications-icon {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background: var(--cream-dark);
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-notifications-heading p {
+  margin: 0 0 4px;
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.admin-notifications-heading h1 {
+  margin: 0 0 4px;
+  font-size: 30px;
+  color: var(--text);
+}
+
+.admin-notifications-heading span {
+  color: var(--text-light);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* CARDS */
+
+.admin-notification-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-small);
+}
+
+.admin-notification-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.admin-notification-card-header h2 {
+  margin: 0 0 5px;
+  font-size: 19px;
+  color: var(--text);
+}
+
+.admin-notification-card-header p {
+  margin: 0;
+  max-width: 560px;
+  color: var(--text-light);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.admin-notification-card-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--cream-dark);
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* FORM */
+
+.admin-form-group {
+  margin-bottom: 20px;
+}
+
+.admin-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-form-group input,
+.admin-form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--cream);
+  color: var(--text);
+  padding: 13px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.admin-form-group input:focus,
+.admin-form-group textarea:focus {
+  border-color: var(--red);
+  background: var(--white);
+}
+
+.admin-form-group textarea {
+  resize: vertical;
+  min-height: 130px;
+  line-height: 1.6;
+}
+
+.admin-form-group input::placeholder,
+.admin-form-group textarea::placeholder {
+  color: var(--text-light);
+}
+
+/* NOTIFICATION BADGE */
+
+.notification-btn {
+  position: relative;
+}
+
+.notification-badge {
+  position: absolute;
+  top: -5px;
+  right: -7px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: #c0392b;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+}
+
+/* RECIPIENT INFO */
+
+.admin-notification-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 13px 14px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  background: var(--cream);
+  color: var(--text-light);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.admin-notification-info svg {
+  color: var(--red);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* MESSAGES */
+
+.admin-notification-error,
+.admin-notification-success {
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.admin-notification-error {
+  background: #fff0f0;
+  color: #b33d3d;
+  border: 1px solid #f2cccc;
+}
+
+.admin-notification-success {
+  background: #eef8f1;
+  color: #34734b;
+  border: 1px solid #cce6d3;
+}
+
+/* SEND BUTTON */
+
+.admin-send-notification-button {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 18px;
+  background: var(--red);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-send-notification-button:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-small);
+}
+
+.admin-send-notification-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* RECEIVED NOTIFICATIONS */
+
+.admin-received-notifications {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.admin-received-notification {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid #eaded5;
+  border-radius: 12px;
+  background: #fffaf6;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-received-notification:hover {
+  border-color: #d8c3b5;
+  transform: translateY(-1px);
+}
+
+.admin-received-notification.unread {
+  background: #fff7ed;
+  border-left: 4px solid #8b451f;
+}
+
+.admin-received-notification.read {
+  opacity: 0.75;
+}
+
+.admin-received-notification-icon {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 10px;
+  background: #f1e1d5;
+  color: #8b451f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-received-notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-received-notification-content strong {
+  display: block;
+  color: #4a210f;
+  font-size: 15px;
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+.admin-received-notification-content p {
+  margin: 0 0 7px;
+  color: #6f625a;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.admin-received-notification-content > span {
+  color: #9b8d84;
+  font-size: 12px;
+}
+
+/* NOTIFICATION ACTIONS */
+
+.admin-notification-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.admin-mark-read-button {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 7px;
+  background: #8b451f;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.admin-mark-read-button:hover {
+  background: #6f3518;
+}
+
+.admin-delete-notification-button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 7px;
+  background: #f3e3dc;
+  color: #a33a2b;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.admin-delete-notification-button:hover {
+  background: #ead0c6;
+}
+
+/* NOTIFICATION TYPES */
+
+.admin-received-notification.new_order
+.admin-received-notification-icon {
+  background: #f1e1d5;
+  color: #8b451f;
+}
+
+.admin-received-notification.payment
+.admin-received-notification-icon {
+  background: #e5f3ed;
+  color: #287a55;
+}
+
+.admin-received-notification.low_stock
+.admin-received-notification-icon {
+  background: #fff0d9;
+  color: #b86b00;
+}
+
+.admin-received-notification.low_stock.unread {
+  border-left-color: #d88900;
+}
+
+/* NEW LABEL */
+
+.admin-unread-label {
+  display: inline-block;
+  margin-bottom: 5px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: #8b451f;
+  color: white !important;
+  font-size: 9px !important;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* VIEW MORE */
+
+.admin-view-more-button {
+  display: block;
+  margin: 18px auto 0;
+  padding: 9px 18px;
+  border: 1px solid #d8c3b5;
+  border-radius: 8px;
+  background: white;
+  color: #8b451f;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-view-more-button:hover {
+  background: #f8eee7;
+  border-color: #8b451f;
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+  .admin-notifications-content {
+    padding: 22px 16px 40px;
+  }
+
+  .admin-notifications-heading {
+    margin-bottom: 22px;
+  }
+
+  .admin-notifications-heading h1 {
+    font-size: 25px;
+  }
+
+  .admin-notifications-heading span {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .admin-notification-card {
+    padding: 20px;
+    border-radius: 10px;
+  }
+
+  .admin-notification-card-header {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .admin-notification-card-header h2 {
+    font-size: 17px;
+  }
+
+  .admin-notification-card-header p {
+    font-size: 11px;
+  }
+
+  .admin-notification-card-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .admin-received-notification {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .admin-received-notification-content strong {
+    font-size: 13px;
+  }
+
+  .admin-received-notification-content p {
+    font-size: 12px;
+  }
+
+  .admin-received-notification-content > span {
+    font-size: 10px;
+  }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 480px) {
+  .admin-notifications-content {
+    padding: 18px 12px 35px;
+  }
+
+  .admin-notifications-heading {
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .admin-notifications-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .admin-notifications-heading h1 {
+    font-size: 21px;
+  }
+
+  .admin-notifications-heading p {
+    font-size: 9px;
+  }
+
+  .admin-notifications-heading span {
+    font-size: 10px;
+  }
+
+  .admin-notification-card {
+    padding: 16px;
+  }
+
+  .admin-notification-card-header {
+    align-items: flex-start;
+  }
+
+  .admin-notification-card-header h2 {
+    font-size: 15px;
+  }
+
+  .admin-notification-card-header p {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .admin-notification-card-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .admin-form-group input,
+  .admin-form-group textarea {
+    font-size: 12px;
+  }
+
+  .admin-notification-info {
+    font-size: 10px;
+    padding: 11px;
+  }
+
+  .admin-received-notification {
+    padding: 12px;
+    gap: 9px;
+  }
+
+  .admin-received-notification-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+  }
+
+  .admin-received-notification-content strong {
+    font-size: 12px;
+  }
+
+  .admin-received-notification-content p {
+    font-size: 11px;
+  }
+
+  .admin-notification-actions {
+    gap: 6px;
+  }
+
+  .admin-mark-read-button,
+  .admin-delete-notification-button {
+    font-size: 10px;
+    padding: 6px 8px;
+  }
+
+  .admin-view-more-button {
+    width: 100%;
+    font-size: 11px;
+  }
+}

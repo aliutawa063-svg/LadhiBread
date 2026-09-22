@@ -1,0 +1,18 @@
+.admin-layout {
+  min-height: 100vh;
+  background: #fff8ee;
+}
+
+.admin-main {
+  margin-left: 240px;
+  min-height: 100vh;
+  padding: 35px;
+}
+
+/* 📱 Mobile */
+@media (max-width: 768px) {
+  .admin-main {
+    margin-left: 0;
+    padding: 20px 15px;
+  }
+}

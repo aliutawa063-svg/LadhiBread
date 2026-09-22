@@ -1,0 +1,245 @@
+.notifications-page {
+  min-height: 100vh;
+  padding-bottom: 100px;
+}
+
+.notifications-content {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px 16px 30px;
+}
+
+.notifications-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.notifications-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.notifications-back:hover {
+  color: var(--red);
+}
+
+.mark-all-button {
+  border: none;
+  background: transparent;
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.notifications-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.notifications-heading-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  background: var(--cream-dark);
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.notifications-heading p {
+  margin: 0 0 3px;
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.notifications-heading h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+}
+
+.notifications-heading span {
+  color: var(--text-light);
+  font-size: 12px;
+}
+
+.notifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notification-card {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.notification-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-small);
+}
+
+.notification-card.unread {
+  background: var(--cream);
+  border-color: var(--cream-dark);
+}
+
+.notification-card.read {
+  background: var(--white);
+  opacity: 0.78;
+}
+
+.notification-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--cream-dark);
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.notification-title-row h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.unread-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+  flex-shrink: 0;
+}
+
+.notification-content p {
+  margin: 5px 0 7px;
+  color: var(--text-light);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.notification-date {
+  color: var(--text-light);
+  font-size: 10px;
+}
+
+.notification-delete-button {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-light);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.notification-delete-button:hover {
+  background: var(--cream-dark);
+  color: var(--red);
+}
+
+.notifications-message,
+.notifications-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-light);
+}
+
+.notifications-message svg {
+  color: var(--red);
+}
+
+.notifications-message p {
+  font-size: 13px;
+}
+
+.empty-bell {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: var(--cream-dark);
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notifications-empty h2 {
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+.notifications-empty p {
+  max-width: 320px;
+  margin: 0 auto 20px;
+  color: var(--text-light);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.notifications-empty a {
+  display: inline-flex;
+  padding: 11px 18px;
+  border-radius: var(--radius-small);
+  background: var(--red);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .notifications-content {
+    padding: 30px;
+  }
+
+  .notifications-heading h1 {
+    font-size: 32px;
+  }
+}

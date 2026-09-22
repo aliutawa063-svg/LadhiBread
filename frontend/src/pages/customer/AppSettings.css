@@ -1,0 +1,171 @@
+.app-settings-page {
+  min-height: 100vh;
+  padding-bottom: 100px;
+}
+
+.app-settings-content {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px 16px 30px;
+}
+
+.app-settings-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+
+  margin-bottom: 25px;
+}
+
+.app-settings-back:hover {
+  color: var(--red);
+}
+
+.app-settings-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-bottom: 28px;
+}
+
+.app-settings-icon {
+  width: 50px;
+  height: 50px;
+
+  border-radius: 15px;
+
+  background: var(--cream-dark);
+  color: var(--red);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-settings-heading p {
+  color: var(--red);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 1.2px;
+
+  margin-bottom: 4px;
+}
+
+.app-settings-heading h1 {
+  font-size: 27px;
+  margin-bottom: 4px;
+}
+
+.app-settings-heading span {
+  color: var(--text-light);
+  font-size: 12px;
+}
+
+.settings-card {
+  background: var(--white);
+
+  border-radius: var(--radius-large);
+
+  padding: 8px 20px;
+
+  box-shadow: var(--shadow-medium);
+}
+
+.settings-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 18px 0;
+}
+
+.settings-item-icon {
+  width: 40px;
+  height: 40px;
+
+  flex-shrink: 0;
+
+  border-radius: 11px;
+
+  background: var(--cream-dark);
+  color: var(--brown);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.settings-item-text {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.settings-item-text strong {
+  font-size: 13px;
+}
+
+.settings-item-text span {
+  color: var(--text-light);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* TOGGLE */
+
+.settings-toggle {
+  width: 46px;
+  height: 25px;
+
+  flex-shrink: 0;
+
+  border: none;
+  border-radius: 20px;
+
+  background: #d6d0c9;
+
+  padding: 3px;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.settings-toggle span {
+  display: block;
+
+  width: 19px;
+  height: 19px;
+
+  border-radius: 50%;
+
+  background: var(--white);
+
+  transition: 0.2s ease;
+}
+
+.settings-toggle.active {
+  background: var(--red);
+}
+
+.settings-toggle.active span {
+  transform: translateX(21px);
+}
+
+.settings-divider {
+  height: 1px;
+
+  background: var(--border);
+}
