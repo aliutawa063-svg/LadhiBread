@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Search } from "lucide-react";
 
 import { getProducts } from "../../services/api";
@@ -28,10 +28,9 @@ function Shop() {
   const [loading, setLoading] = useState(true);
 
   const [error, setError] = useState("");
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const [selectedCategory, setSelectedCategory] =
-    useState("All");
-    const [searchParams, setSearchParams] = useSearchParams();
+  const [selectedCategory, setSelectedCategory] =  useState(searchParams.get("category") || "All");
 
   const [searchTerm, setSearchTerm] = useState(
   searchParams.get("search") || ""
@@ -64,19 +63,34 @@ function Shop() {
 
   }, []);
 
-useEffect(() => {
-  const currentSearch = searchParams.get("search") || "";
+  useEffect(() => {
+    const currentSearch = searchParams.get("search") || "";
 
-  if (currentSearch !== searchTerm) {
-    if (searchTerm.trim()) {
-      searchParams.set("search", searchTerm.trim());
-    } else {
-      searchParams.delete("search");
+    if (currentSearch !== searchTerm) {
+      if (searchTerm.trim()) {
+        searchParams.set("search", searchTerm.trim());
+      } else {
+        searchParams.delete("search");
+      }
+
+      setSearchParams(searchParams);
     }
+  }, [searchTerm]);
 
-    setSearchParams(searchParams);
-  }
-}, [searchTerm]);
+  useEffect(() => {
+    const currentCategory =
+      searchParams.get("category") || "All";
+
+    if (currentCategory !== selectedCategory) {
+      if (selectedCategory === "All") {
+        searchParams.delete("category");
+      } else {
+        searchParams.set("category", selectedCategory);
+      }
+
+      setSearchParams(searchParams);
+    }
+  }, [selectedCategory]);
 
   const filteredProducts = products.filter(
     (product) => {

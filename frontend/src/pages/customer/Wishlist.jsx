@@ -167,7 +167,9 @@ function Wishlist() {
                     <img
                       src={
                         product.image
-                          ? `${API_URL}${product.image}`
+                          ? product.image.startsWith("http")
+                            ? product.image
+                            : `${API_URL}${product.image}`
                           : "/images/bread-placeholder.png"
                       }
                       alt={product.name}

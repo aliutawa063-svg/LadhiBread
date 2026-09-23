@@ -36,7 +36,14 @@ function Profile() {
         <section className="profile-header">
 
           <div className="profile-avatar">
-            <User size={34} />
+            {isLoggedIn && user?.profile_picture ? (
+              <img
+                src={user.profile_picture}
+                alt="Profile"
+              />
+            ) : (
+              <User size={34} />
+            )}
           </div>
 
           <div className="profile-user-info">
@@ -56,12 +63,14 @@ function Profile() {
       </span>
           </div>
 
-          <Link
-            to="/login"
-            className="edit-profile-button"
-          >
-            <Edit3 size={17} />
-          </Link>
+          {isLoggedIn && (
+            <Link
+              to="/profile/edit"
+              className="edit-profile-button"
+            >
+              <Edit3 size={17} />
+            </Link>
+          )}
 
         </section>
 

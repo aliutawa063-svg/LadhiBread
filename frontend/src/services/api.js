@@ -391,45 +391,6 @@ export async function initializePayment(orderId) {
   return data;
 }
 
-// // Get Orders
-// export async function getOrders(userId) {
-//   const response = await fetch(
-//     `${API_URL}/api/orders/${userId}`
-//   );
-
-//   const data = await response.json();
-
-//   if (!response.ok) {
-//     throw new Error(
-//       data.detail || "Failed to load orders"
-//     );
-//   }
-
-//   return data;
-// }
-
-
-// // get Order
-// export async function getOrder(
-//   userId,
-//   orderId
-// ) {
-
-//   const response = await fetch(
-//     `${API_URL}/api/orders/${userId}/${orderId}`
-//   );
-
-//   const data = await response.json();
-
-//   if (!response.ok) {
-//     throw new Error(
-//       data.detail || "Failed to load order"
-//     );
-//   }
-
-//   return data;
-// }
-
 
 // Verify Payment
 export async function verifyPayment(reference) {
@@ -1557,4 +1518,28 @@ export async function getAdminUnreadNotificationCount() {
   return data.filter(
     (notification) => !notification.is_read
   ).length;
+}
+
+export async function updateProfile(name, profilePicture) {
+  const formData = new FormData();
+
+  formData.append("name", name);
+
+  if (profilePicture) {
+    formData.append("profile_picture", profilePicture);
+  }
+
+  const response = await fetch(`${API_URL}/api/auth/profile`, {
+    method: "PUT",
+    headers: authHeaders(),
+    body: formData,
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.detail || "Failed to update profile");
+  }
+
+  return data;
 }

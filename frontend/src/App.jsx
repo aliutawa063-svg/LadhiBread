@@ -11,6 +11,7 @@ import OrderSuccess from "./pages/customer/OrderSuccess";
 import Orders from "./pages/customer/Orders";
 import OrderTracking from "./pages/customer/OrderTracking";
 import Profile from "./pages/customer/Profile";
+import EditProfile from "./pages/customer/EditProfile";
 import SavedAddress from "./pages/customer/SavedAddress";
 import ContactInformation from "./pages/customer/ContactInformation";
 import Wishlist from "./pages/customer/Wishlist";
@@ -58,6 +59,7 @@ function App() {
         <Route path="/orders/:orderId" element={<OrderTracking />} />
         <Route path="/payment/callback" element={<PaymentCallback />}/>
         <Route path="/profile" element={<Profile />} />
+        <Route path="/profile/edit" element={<EditProfile />} />
         <Route path="profile/address" element={<SavedAddress />} />
         <Route path="/profile/contact" element={<ContactInformation />}/>
         <Route path="/wishlist" element={<Wishlist />}/>

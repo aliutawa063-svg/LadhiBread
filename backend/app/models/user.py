@@ -20,6 +20,11 @@ class User(Base):
         nullable=False
     )
 
+    profile_picture: Mapped[str | None] = mapped_column(
+        String,
+        nullable=True
+    )
+
     email: Mapped[str] = mapped_column(
         String,
         unique=True,

@@ -29,7 +29,7 @@ def get_current_user(
     try:
         payload = jwt.decode(
             token,
-            SECRET_KEY,
+            SECRET_KEY or "",
             algorithms=[ALGORITHM]
         )
 

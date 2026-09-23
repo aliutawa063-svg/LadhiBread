@@ -13,7 +13,6 @@ router = APIRouter(
     tags=["Cart"]
 )
 
-
 def get_db():
     db = SessionLocal()
 

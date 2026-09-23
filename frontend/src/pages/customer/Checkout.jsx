@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, MapPin, Truck, Store } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
 import Header from "../../components/customer/Header";
 import BottomNav from "../../components/customer/BottomNav";
 import { useCart } from "../../context/CartContext";
-import { createOrder, initializePayment } from "../../services/api";
+import { createOrder, initializePayment, getStoreSettings, } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
 
 import "./Checkout.css";
@@ -31,11 +31,24 @@ function Checkout() {
     city: "",
     notes: "",
   });
-
+  const [deliveryFeeAmount, setDeliveryFeeAmount] = useState(500);
   const deliveryFee =
-    deliveryMethod === "delivery" ? 500 : 0;
+  deliveryMethod === "delivery" ? deliveryFeeAmount : 0;
 
   const grandTotal = cartTotal + deliveryFee;
+
+  useEffect(() => {
+    async function loadDeliveryFee() {
+      try {
+        const data = await getStoreSettings();
+        setDeliveryFeeAmount(data.delivery_fee ?? 500);
+      } catch (error) {
+        console.error("Failed to load delivery fee:", error);
+      }
+    }
+
+    loadDeliveryFee();
+  }, []);
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -292,7 +305,7 @@ async function handleSubmit(event) {
                   </div>
 
                   <b>
-                    ₦500
+                    ₦{deliveryFeeAmount.toLocaleString()}
                   </b>
 
                 </button>
@@ -434,14 +447,16 @@ async function handleSubmit(event) {
                   key={item.id}
                 >
 
-                <img
-                  src={
-                    item.image
-                      ? `${API_URL}${item.image}`
-                      : "/images/bread-placeholder.png"
-                  }
-                  alt={item.name}
-                />
+               <img
+                src={
+                  item.image
+                    ? item.image.startsWith("http")
+                      ? item.image
+                      : `${API_URL}${item.image}`
+                    : "/images/bread-placeholder.png"
+                }
+                alt={item.name}
+              />
 
                   <div>
 

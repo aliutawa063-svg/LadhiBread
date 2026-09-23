@@ -43,6 +43,7 @@ function AdminSettings() {
     phone: "",
     address: "",
     description: "",
+    delivery_fee: 500,
   });
 const [passwords, setPasswords] = useState({
   current: "",
@@ -92,6 +93,7 @@ async function loadStoreSettings() {
       phone: data.phone || "",
       address: data.address || "",
       description: data.description || "",
+      delivery_fee: data.delivery_fee ?? 500,
     });
   } catch (error) {
     setStoreError(error.message);
@@ -275,6 +277,22 @@ async function loadAdminNotifications() {
     })
   }
 />
+          </div>
+
+          <div className="settings-field">
+            <label>Home Delivery Fee (₦)</label>
+
+            <input
+              type="number"
+              min="0"
+              value={store.delivery_fee}
+              onChange={(e) =>
+                setStore({
+                  ...store,
+                  delivery_fee: Number(e.target.value),
+                })
+              }
+            />
           </div>
 
           <div className="settings-field full">

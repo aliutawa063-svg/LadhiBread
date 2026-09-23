@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 from typing import cast
@@ -6,6 +6,8 @@ import secrets
 import os
 import resend
 import hashlib
+import cloudinary
+import cloudinary.uploader
 from datetime import datetime, timedelta, timezone
 
 from app.database import SessionLocal
@@ -20,6 +22,12 @@ resend.api_key = os.getenv("RESEND_API_KEY")
 FRONTEND_URL = os.getenv(
     "FRONTEND_URL",
     "http://localhost:5173"
+)
+
+cloudinary.config(
+    cloud_name=os.getenv("CLOUDINARY_CLOUD_NAME"),
+    api_key=os.getenv("CLOUDINARY_API_KEY"),
+    api_secret=os.getenv("CLOUDINARY_API_SECRET"),
 )
 
 def hash_reset_token(token: str):
@@ -132,6 +140,33 @@ def login(
         }
     }
 
+@router.put("/profile")
+def update_profile(
+    name: str = Form(...),
+    profile_picture: UploadFile | None = File(None),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    current_user.name = name.strip()
+
+    if profile_picture:
+        upload_result = cloudinary.uploader.upload(
+            profile_picture.file,
+            folder="ladhibread/profiles"
+        )
+
+        current_user.profile_picture = upload_result["secure_url"]
+
+    db.commit()
+
+    return {
+        "id": current_user.id,
+        "name": current_user.name,
+        "email": current_user.email,
+        "phone": current_user.phone,
+        "address": current_user.address,
+        "profile_picture": current_user.profile_picture,
+    }
 
 # forgot password
 @router.post("/forgot-password")
@@ -540,7 +575,8 @@ def get_store_settings(
             store_name="LadhiBread",
             phone="",
             address="",
-            description=""
+            description="",
+            delivery_fee=500
         )
 
         db.add(settings)
@@ -551,7 +587,8 @@ def get_store_settings(
         "store_name": settings.store_name,
         "phone": settings.phone,
         "address": settings.address,
-        "description": settings.description
+        "description": settings.description,
+        "delivery_fee": settings.delivery_fee
     }
 
 
@@ -560,6 +597,7 @@ class StoreSettingsUpdate(BaseModel):
     phone: str
     address: str
     description: str
+    delivery_fee: int
 
 
 @router.put("/store-settings")
@@ -584,6 +622,7 @@ def update_store_settings(
     settings.phone = data.phone.strip()
     settings.address = data.address.strip()
     settings.description = data.description.strip()
+    settings.delivery_fee = data.delivery_fee
 
     db.commit()
     db.refresh(settings)
@@ -594,7 +633,8 @@ def update_store_settings(
             "store_name": settings.store_name,
             "phone": settings.phone,
             "address": settings.address,
-            "description": settings.description
+            "description": settings.description,
+            "delivery_fee": settings.delivery_fee
         }
     }
 
@@ -615,6 +655,12 @@ def get_admin_notification_settings(
         .filter(User.id == current_user.id)
         .first()
     )
+
+    if not admin:
+        raise HTTPException(
+            status_code=404,
+            detail="Admin not found"
+        )
 
     return {
         "newOrders": admin.admin_new_order_notifications,
@@ -646,6 +692,12 @@ def update_admin_notification_settings(
         .filter(User.id == current_user.id)
         .first()
     )
+    
+    if not admin:
+        raise HTTPException(
+            status_code=404,
+            detail="Admin not found"
+        )
 
     admin.admin_new_order_notifications = settings.newOrders
     admin.admin_low_stock_notifications = settings.lowStock

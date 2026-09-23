@@ -209,6 +209,20 @@
   color: var(--red-dark);
 }
 
+.pay-now-button {
+  border: none;
+  cursor: pointer;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  background: #8b4513;
+  color: white;
+}
+
+.pay-now-button:hover {
+  opacity: 0.9;
+}
+
 /* EMPTY */
 
 .empty-orders {

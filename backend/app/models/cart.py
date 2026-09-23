@@ -1,32 +1,28 @@
-from sqlalchemy import Column, Integer, ForeignKey
+from sqlalchemy import ForeignKey
+from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
 
 
 class CartItem(Base):
-
     __tablename__ = "cart_items"
 
-    id = Column(
-        Integer,
+    id: Mapped[int] = mapped_column(
         primary_key=True,
         index=True
     )
 
-    user_id = Column(
-        Integer,
+    user_id: Mapped[int] = mapped_column(
         ForeignKey("users.id"),
         nullable=False
     )
 
-    product_id = Column(
-        Integer,
+    product_id: Mapped[int] = mapped_column(
         ForeignKey("products.id"),
         nullable=False
     )
 
-    quantity = Column(
-        Integer,
+    quantity: Mapped[int] = mapped_column(
         nullable=False,
         default=1
     )

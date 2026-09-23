@@ -46,9 +46,6 @@ function Welcome() {
           <div className="welcome-image-overlay"></div>
 
           <div className="welcome-brand">
-            <div className="welcome-logo">
-              🍞
-            </div>
 
             <h1>LadhiBread</h1>
 

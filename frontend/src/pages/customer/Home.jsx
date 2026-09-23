@@ -15,20 +15,20 @@ import "./Home.css";
 
 const categories = [
   {
-    name: "Loaves",
+    name: "Family Bread",
     icon: "🍞",
   },
   {
-    name: "Buns",
-    icon: "🥯",
+    name: "Butter Bread",
+    icon: "🧈",
   },
   {
-    name: "Sliced",
-    icon: "🍞",
-  },
-  {
-    name: "Specials",
+    name: "Sweet Bread",
     icon: "🥖",
+  },
+  {
+    name: "Special Bread",
+    icon: "🥐",
   },
 ];
 

@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import Header from "../../components/customer/Header";
 import BottomNav from "../../components/customer/BottomNav";
 
-import { getOrders } from "../../services/api";
+import { getOrders, initializePayment } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
 
 import "./Orders.css";
@@ -21,6 +21,17 @@ function Orders() {
 
   const [error, setError] = useState("");
 
+
+  async function handlePayNow(orderId) {
+    try {
+      const data = await initializePayment(orderId);
+
+      window.location.href = data.authorization_url;
+
+    } catch (err) {
+      alert(err.message);
+    }
+  }
 
   useEffect(() => {
 
@@ -261,6 +272,14 @@ function Orders() {
 
                   </div>
 
+                  {order.payment_status !== "Paid" && (
+                    <button
+                      className="pay-now-button"
+                      onClick={() => handlePayNow(order.id)}
+                    >
+                      Pay Now
+                    </button>
+                  )}
 
                   <Link
                     to={`/orders/${order.id}`}

@@ -9,6 +9,7 @@ from app.models.user import User
 from app.auth.dependencies import get_current_user
 from app.models.notification import Notification
 from app.routers.admin import create_admin_notification
+from app.models.store_settings import StoreSettings
 
 
 router = APIRouter(
@@ -97,7 +98,11 @@ def create_order(
         })
 
     if delivery_method == "delivery":
-        total_amount += 500
+        settings = db.query(StoreSettings).first()
+
+        delivery_fee = settings.delivery_fee if settings else 500
+
+        total_amount += delivery_fee
 
     new_order = Order(
         user_id=current_user.id,

@@ -89,7 +89,9 @@ function Cart() {
                     <img
                       src={
                         item.image
-                          ? `${API_URL}${item.image}`
+                          ? item.image.startsWith("http")
+                            ? item.image
+                            : `${API_URL}${item.image}`
                           : "/images/bread-placeholder.png"
                       }
                       alt={item.name}
