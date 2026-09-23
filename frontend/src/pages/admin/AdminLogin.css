@@ -122,29 +122,27 @@
 }
 
 /* Password input + eye button */
-.password-field {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: center;
+.admin-login-input.password-input {
+  position: relative;
+  padding-right: 45px;
 }
 
-.password-field input {
+.admin-login-input.password-input input {
   flex: 1;
   min-width: 0;
-  width: 0;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: #4a210f;
-  font-size: 13px;
+  width: 100%;
 }
 
-.password-toggle {
-  flex: 0 0 28px;
+.admin-login-input.password-input .password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+
   width: 28px;
   height: 28px;
   padding: 0;
+
   border: none;
   background: transparent;
   color: #8b7568;
@@ -155,8 +153,16 @@
   justify-content: center;
 }
 
-.password-toggle:hover {
+.admin-login-input.password-input .password-toggle:hover {
   color: #b51f2a;
+}
+
+.admin-login-input input:-webkit-autofill,
+.admin-login-input input:-webkit-autofill:hover,
+.admin-login-input input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #fffdfb inset;
+  -webkit-text-fill-color: #4a210f;
+  transition: background-color 5000s ease-in-out 0s;
 }
 
 /* LOGIN BUTTON */

@@ -100,35 +100,40 @@ function AdminLogin() {
           </div>
 
           <div className="admin-login-field">
-  <label>Password</label>
+            <label>Password</label>
 
-  <div className="admin-login-input">
-    <Lock size={17} />
+            <div className="admin-login-input password-input">
+              <Lock size={17} />
 
-    <input
-      type={showPassword ? "text" : "password"}
-      name="password"
-      value={formData.password}
-      onChange={handleChange}
-      placeholder="Enter your password"
-      required
-    />
+              <input
+                type={showPassword ? "text" : "password"}
+                name="password"
+                value={formData.password}
+                onChange={handleChange}
+                placeholder="Enter your password"
+                required
+              />
 
-    <button
-      type="button"
-      className="password-toggle"
-      onClick={() =>
-        setShowPassword((prev) => !prev)
-      }
-    >
-      {showPassword ? (
-        <EyeOff size={17} />
-      ) : (
-        <Eye size={17} />
-      )}
-    </button>
-  </div>
-</div>
+              <button
+                type="button"
+                className="password-toggle"
+                onClick={() =>
+                  setShowPassword((prev) => !prev)
+                }
+                aria-label={
+                  showPassword
+                    ? "Hide password"
+                    : "Show password"
+                }
+              >
+                {showPassword ? (
+                  <EyeOff size={17} />
+                ) : (
+                  <Eye size={17} />
+                )}
+              </button>
+            </div>
+          </div>
 
          <button
   type="submit"
