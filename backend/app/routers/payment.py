@@ -200,12 +200,21 @@ async def verify_payment(
 
     # Don't process an already-paid order again
     if str(order.payment_status) == "Paid":
+        order_count = (
+            db.query(Order)
+            .filter(
+                Order.user_id == current_user.id
+            )
+            .count()
+        )
+
         return {
             "message": "Payment already verified",
             "payment_status": "Paid",
-            "order_id": order.id
+            "order_id": order.id,
+            "order_count": order_count
         }
-
+    
     headers = {
         "Authorization": f"Bearer {PAYSTACK_SECRET_KEY}"
     }
@@ -278,11 +287,20 @@ async def verify_payment(
     db.commit()
     db.refresh(order)
 
+    order_count = (
+        db.query(Order)
+        .filter(
+            Order.user_id == current_user.id
+        )
+        .count()
+    )
+
     return {
         "message": "Payment verified successfully",
         "payment_status": order.payment_status,
         "order_id": order.id,
-        "amount": order.total_amount
+        "amount": order.total_amount,
+        "order_count": order_count
     }
 
 # Webhook

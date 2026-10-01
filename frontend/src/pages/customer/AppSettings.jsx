@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, Bell, Megaphone } from "lucide-react";
+import { ArrowLeft, Bell, Megaphone, Moon } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import Header from "../../components/customer/Header";
@@ -11,6 +11,7 @@ import "./AppSettings.css";
 function AppSettings() {
   const [orderNotifications, setOrderNotifications] = useState(true);
   const [promoNotifications, setPromoNotifications] = useState(true);
+  const [notificationSound, setNotificationSound] = useState(true);
 
   useEffect(() => {
     const savedSettings = localStorage.getItem(
@@ -27,10 +28,14 @@ function AppSettings() {
       setPromoNotifications(
         settings.promoNotifications ?? true
       );
+
+      setNotificationSound(
+        settings.notificationSound ?? true
+      );
     }
   }, []);
 
- async function saveSettings(order, promo) {
+ async function saveSettings(order, promo, sound = notificationSound) {
   try {
     await updateNotificationSettings(
       order,
@@ -42,6 +47,7 @@ function AppSettings() {
       JSON.stringify({
         orderNotifications: order,
         promoNotifications: promo,
+         notificationSound: sound,
       })
     );
   } catch (error) {
@@ -61,7 +67,8 @@ function AppSettings() {
 
     saveSettings(
       newValue,
-      promoNotifications
+      promoNotifications,
+      notificationSound
     );
   }
 
@@ -72,7 +79,23 @@ function AppSettings() {
 
     saveSettings(
       orderNotifications,
-      newValue
+      newValue,
+      notificationSound
+    );
+  }
+
+  function handleNotificationSound() {
+    const newValue = !notificationSound;
+
+    setNotificationSound(newValue);
+
+    localStorage.setItem(
+      "ladhibread_settings",
+      JSON.stringify({
+        orderNotifications,
+        promoNotifications,
+        notificationSound: newValue,
+      })
     );
   }
 
@@ -163,6 +186,34 @@ function AppSettings() {
             </button>
 
           </div>
+
+            <div className="settings-divider"></div>
+
+              <div className="settings-item">
+
+                <div className="settings-item-icon">
+                  <Bell size={19} />
+                </div>
+
+                <div className="settings-item-text">
+                  <strong>Notification Sound</strong>
+
+                  <span>
+                    Play a sound when you receive a new notification.
+                  </span>
+                </div>
+
+                <button
+                  className={`settings-toggle ${
+                    notificationSound ? "active" : ""
+                  }`}
+                  onClick={handleNotificationSound}
+                  aria-label="Toggle notification sound"
+                >
+                  <span></span>
+                </button>
+
+              </div>
 
         </section>
 

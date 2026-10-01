@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-# from fastapi.staticfiles import StaticFiles
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 
 import os
@@ -23,11 +23,11 @@ from app.routers.notifications import router as notifications_router
 from app.routers import admin
 
 app = FastAPI(title="LadhiBread API")
-# app.mount(
-#     "/images",
-#     StaticFiles(directory="app/static/images"),
-#     name="images"
-# )
+app.mount(
+    "/images",
+    StaticFiles(directory="app/static/images"),
+    name="images"
+)
 
 app.include_router(auth_router)
 app.include_router(products_router)

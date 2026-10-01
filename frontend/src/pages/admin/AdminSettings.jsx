@@ -38,6 +38,7 @@ function AdminSettings() {
     lowStock: true,
     payments: true,
   });
+  const [notificationSound, setNotificationSound] = useState(true);
   const [store, setStore] = useState({
     store_name: "",
     phone: "",
@@ -64,6 +65,7 @@ const [savingStore, setSavingStore] = useState(false);
 const [notificationMessage, setNotificationMessage] = useState("");
 const [notificationError, setNotificationError] = useState("");
 const [savingNotifications, setSavingNotifications] = useState(false);
+
 useEffect(() => {
   loadAdminProfile();
   loadStoreSettings();
@@ -108,6 +110,13 @@ async function loadAdminNotifications() {
       lowStock: data.lowStock,
       payments: data.payments,
     });
+      const savedSound = localStorage.getItem(
+    "ladhibread_admin_notification_sound"
+  );
+
+    setNotificationSound(
+      savedSound !== "off"
+    );
   } catch (error) {
     setNotificationError(error.message);
   }
@@ -419,6 +428,29 @@ async function loadAdminNotifications() {
               }
             />
           </label>
+          <label className="notification-option">
+        <div>
+          <strong>Notification Sound</strong>
+          <span>
+            Play a sound when a new admin notification arrives.
+          </span>
+        </div>
+
+        <input
+          type="checkbox"
+          checked={notificationSound}
+          onChange={() => {
+            const newValue = !notificationSound;
+
+            setNotificationSound(newValue);
+
+            localStorage.setItem(
+              "ladhibread_admin_notification_sound",
+              newValue ? "on" : "off"
+            );
+          }}
+        />
+      </label>
 
         </div>
         <button

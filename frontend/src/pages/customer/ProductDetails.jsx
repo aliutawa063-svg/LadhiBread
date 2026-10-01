@@ -46,6 +46,26 @@ function ProductDetails() {
         const data = await getProduct(productId);
 
         setProduct(data);
+        const savedProducts =
+          JSON.parse(
+            localStorage.getItem("ladhibread_recently_viewed")
+          ) || [];
+
+        const productExists = savedProducts.some(
+          (item) => item.id === data.id
+        );
+
+        const updatedProducts = [
+          data,
+          ...savedProducts.filter(
+            (item) => item.id !== data.id
+          ),
+        ].slice(0, 4);
+
+        localStorage.setItem(
+          "ladhibread_recently_viewed",
+          JSON.stringify(updatedProducts)
+        );
 
       } catch (err) {
 
@@ -129,30 +149,6 @@ async function handleWishlist() {
   }
 }
 
-async function handleWishlist() {
-  const token = localStorage.getItem("ladhibread_token");
-
-  if (!token) {
-    alert("Please login to use your wishlist.");
-    return;
-  }
-
-  try {
-    setWishlistLoading(true);
-
-    if (isWishlisted) {
-      await removeFromWishlist(product.id);
-      setIsWishlisted(false);
-    } else {
-      await addToWishlist(product.id);
-      setIsWishlisted(true);
-    }
-  } catch (error) {
-    alert(error.message);
-  } finally {
-    setWishlistLoading(false);
-  }
-}
 
   if (loading) {
 

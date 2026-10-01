@@ -12,8 +12,16 @@ function Header() {
   const { cartCount } = useCart();
 
   const [unreadCount, setUnreadCount] = useState(0);
+  const [bellShaking, setBellShaking] = useState(false);
 
   useEffect(() => {
+  let firstLoad = true;
+  let previousUnreadCount = 0;
+
+  const notificationSound = new Audio(
+    "/sounds/notification.mp3"
+  );
+
   async function loadUnreadCount() {
     const token = localStorage.getItem("ladhibread_token");
 
@@ -24,7 +32,39 @@ function Header() {
 
     try {
       const data = await getUnreadNotificationCount();
-      setUnreadCount(data.unread_count);
+      const newCount = data.unread_count;
+
+      if (
+        !firstLoad &&
+        newCount > previousUnreadCount
+      ) {
+        setBellShaking(true);
+
+        setTimeout(() => {
+          setBellShaking(false);
+        }, 800);
+
+        const savedSettings = localStorage.getItem(
+          "ladhibread_settings"
+        );
+
+        const settings = savedSettings
+          ? JSON.parse(savedSettings)
+          : {};
+
+        const soundEnabled =
+          settings.notificationSound ?? true;
+
+        if (soundEnabled) {
+          notificationSound.currentTime = 0;
+          notificationSound.play().catch(() => {});
+        }
+      }
+
+      previousUnreadCount = newCount;
+      setUnreadCount(newCount);
+      firstLoad = false;
+
     } catch (error) {
       console.error(
         "Failed to load notification count:",
@@ -34,6 +74,11 @@ function Header() {
   }
 
   loadUnreadCount();
+
+  const interval = setInterval(
+    loadUnreadCount,
+    5000
+  );
 
   function handleNotificationUpdate() {
     loadUnreadCount();
@@ -45,6 +90,8 @@ function Header() {
   );
 
   return () => {
+    clearInterval(interval);
+
     window.removeEventListener(
       "ladhibread-notifications-updated",
       handleNotificationUpdate
@@ -69,7 +116,9 @@ function Header() {
         {/* Notification */}
         <Link
           to="/notifications"
-          className="notification-button"
+         className={`notification-button ${
+          bellShaking ? "bell-shake" : ""
+        }`}
           aria-label="Notifications"
         >
           <Bell size={22} />

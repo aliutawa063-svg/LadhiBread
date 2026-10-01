@@ -33,6 +33,26 @@ def get_all_products(
 
     return products
 
+@router.get("/bread-of-the-day")
+def get_bread_of_the_day(
+    db: Session = Depends(get_db)
+):
+    products = (
+        db.query(Product)
+        .filter(Product.is_available == True)
+        .order_by(Product.id.asc())
+        .all()
+    )
+
+    if not products:
+        return None
+
+    from datetime import date
+
+    today = date.today()
+    index = today.toordinal() % len(products)
+
+    return products[index]
 
 @router.get("/{product_id}")
 def get_product(

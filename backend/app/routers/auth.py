@@ -6,8 +6,7 @@ import secrets
 import os
 import resend
 import hashlib
-import cloudinary
-import cloudinary.uploader
+
 from datetime import datetime, timedelta, timezone
 
 from app.database import SessionLocal
@@ -24,11 +23,6 @@ FRONTEND_URL = os.getenv(
     "http://localhost:5173"
 )
 
-cloudinary.config(
-    cloud_name=os.getenv("CLOUDINARY_CLOUD_NAME"),
-    api_key=os.getenv("CLOUDINARY_API_KEY"),
-    api_secret=os.getenv("CLOUDINARY_API_SECRET"),
-)
 
 def hash_reset_token(token: str):
     return hashlib.sha256(
@@ -150,13 +144,38 @@ def update_profile(
     current_user.name = name.strip()
 
     if profile_picture:
-        upload_result = cloudinary.uploader.upload(
-            profile_picture.file,
-            folder="ladhibread/profiles"
+        allowed_types = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ]
+
+        if profile_picture.content_type not in allowed_types:
+            raise HTTPException(
+                status_code=400,
+                detail="Only JPG, PNG and WEBP images are allowed"
+            )
+
+        extension = (
+            (profile_picture.filename or "profile.jpg")
+            .split(".")[-1]
+            .lower()
         )
 
-        current_user.profile_picture = upload_result["secure_url"]
+        filename = f"profile_{current_user.id}_{secrets.token_hex(8)}.{extension}"
 
+        upload_dir = "app/static/images"
+        os.makedirs(upload_dir, exist_ok=True)
+
+        file_path = os.path.join(
+            upload_dir,
+            filename
+        )
+
+        with open(file_path, "wb") as buffer:
+            buffer.write(profile_picture.file.read())
+
+        current_user.profile_picture = f"/images/{filename}"
     db.commit()
 
     return {

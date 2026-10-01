@@ -20,18 +20,16 @@
   box-shadow: var(--shadow-medium);
 }
 
-/* ICON */
+/* SUCCESS ICON */
 
 .success-icon {
   width: 82px;
   height: 82px;
-
   margin: 0 auto 20px;
 
   border-radius: 50%;
 
   background: rgba(181, 40, 40, 0.1);
-
   color: var(--red);
 
   display: flex;
@@ -55,13 +53,11 @@
 .success-card h1 {
   font-size: 28px;
   line-height: 1.2;
-
   margin-bottom: 12px;
 }
 
 .success-message {
   max-width: 450px;
-
   margin: 0 auto;
 
   color: var(--text-light);
@@ -70,29 +66,110 @@
   line-height: 1.7;
 }
 
+/* ORDER MILESTONE */
+
+.order-milestone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 18px 0;
+  padding: 13px 15px;
+
+  background: rgba(181, 40, 40, 0.06);
+  border: 1px solid rgba(181, 40, 40, 0.12);
+
+  border-radius: var(--radius-small);
+
+  text-align: left;
+
+  animation: milestoneAppear 0.45s ease-out;
+}
+
+.milestone-icon {
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--white);
+  border-radius: 50%;
+
+  font-size: 19px;
+
+  animation: milestonePop 0.6s ease-out 0.15s both;
+}
+
+.order-milestone strong {
+  display: block;
+
+  color: var(--text-dark);
+
+  font-size: 12px;
+
+  margin-bottom: 3px;
+}
+
+.order-milestone p {
+  margin: 0;
+
+  color: var(--text-light);
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* MILESTONE ANIMATIONS */
+
+@keyframes milestoneAppear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes milestonePop {
+  0% {
+    transform: scale(0.7);
+  }
+
+  60% {
+    transform: scale(1.12);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
 /* ORDER NUMBER */
 
 .order-number {
-  margin-top: 25px;
-
-  padding: 14px 18px;
-
-  background: var(--cream);
-
-  border: 1px solid var(--border);
-
-  border-radius: 10px;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
 
   gap: 15px;
+
+  margin-top: 25px;
+  padding: 14px 18px;
+
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 10px;
 }
 
 .order-number span {
   color: var(--text-light);
-
   font-size: 11px;
 }
 
@@ -100,7 +177,6 @@
   color: var(--text-dark);
 
   font-size: 13px;
-
   letter-spacing: 0.5px;
 }
 
@@ -114,19 +190,16 @@
   margin: 24px 0;
 }
 
-/* STATUS */
+/* ORDER STATUS */
 
 .order-status {
   display: flex;
-
   align-items: center;
-
   gap: 12px;
 
   padding: 14px;
 
   background: var(--cream);
-
   border-radius: 10px;
 
   text-align: left;
@@ -140,15 +213,14 @@
 
   flex-shrink: 0;
 
-  border-radius: 10px;
-
-  background: var(--cream-dark);
-
-  color: var(--brown);
-
   display: flex;
   align-items: center;
   justify-content: center;
+
+  border-radius: 10px;
+
+  background: var(--cream-dark);
+  color: var(--brown);
 }
 
 .order-status strong {
@@ -171,17 +243,61 @@
   line-height: 1.5;
 }
 
-/* BUTTONS */
+/* PRINT / SAVE RECEIPT BUTTON */
 
-.track-order-button,
-.continue-shopping-button {
+.download-receipt-button {
   width: 100%;
-
   height: 50px;
 
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
+
+  margin-bottom: 10px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+
+  background: var(--cream);
+  color: var(--brown);
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.download-receipt-button:hover {
+  background: var(--brown);
+  color: var(--white);
+  border-color: var(--brown);
+
+  transform: translateY(-2px);
+}
+
+.download-receipt-button:active {
+  transform: translateY(0);
+}
+
+/* BUTTONS */
+
+.track-order-button,
+.continue-shopping-button {
+  width: 100%;
+  height: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 
   border-radius: var(--radius-small);
 
@@ -190,8 +306,6 @@
 }
 
 .track-order-button {
-  gap: 8px;
-
   background: var(--red);
   color: var(--white);
 
@@ -204,17 +318,13 @@
 
 .track-order-button:hover {
   background: var(--red-dark);
-
   transform: translateY(-2px);
 }
 
 .continue-shopping-button {
-  gap: 7px;
-
   border: 1px solid var(--border);
 
   background: var(--white);
-
   color: var(--brown);
 
   transition:
@@ -224,14 +334,12 @@
 
 .continue-shopping-button:hover {
   border-color: var(--red);
-
   color: var(--red);
 }
 
 /* DESKTOP */
 
 @media (min-width: 768px) {
-
   .order-success-content {
     padding: 60px 30px;
   }
@@ -243,5 +351,29 @@
   .success-card h1 {
     font-size: 34px;
   }
+}
 
+/* RECEIPT PRINT AREA */
+
+.print-receipt {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body {
+    margin: 0;
+    background: white !important;
+  }
+
+  .screen-success {
+    display: none !important;
+  }
+
+  .print-receipt {
+    display: block;
+  }
 }

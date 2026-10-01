@@ -174,6 +174,17 @@ export async function getProduct(productId) {
   return data;
 }
 
+export async function getBreadOfTheDay() {
+  const response = await fetch(
+    `${API_URL}/api/products/bread-of-the-day`
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to load bread of the day");
+  }
+
+  return response.json();
+}
 
 // cart
 
@@ -349,6 +360,17 @@ export async function getOrders() {
   return data;
 }
 
+export async function getPopularToday() {
+  const response = await fetch(
+    `${API_URL}/api/orders/popular/today`
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to load popular products");
+  }
+
+  return response.json();
+}
 
 export async function getOrder(orderId) {
 

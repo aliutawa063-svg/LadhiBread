@@ -9,9 +9,10 @@ import ProductCard from "../../components/customer/ProductCard";
 import BottomNav from "../../components/customer/BottomNav";
 import SearchBar from "../../components/customer/SearchBar";
 
-import { getProducts } from "../../services/api";
+import { getPopularToday, getBreadOfTheDay, } from "../../services/api";
 
 import "./Home.css";
+const API_URL = import.meta.env.VITE_API_URL;
 
 const categories = [
   {
@@ -35,26 +36,49 @@ const categories = [
 function Home() {
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
+  const [recentlyViewed, setRecentlyViewed] = useState([]);
+  const [breadOfTheDay, setBreadOfTheDay] = useState(null);
   useEffect(() => {
-    async function loadProducts() {
+    const savedProducts =
+      JSON.parse(
+        localStorage.getItem("ladhibread_recently_viewed")
+      ) || [];
+
+    setRecentlyViewed(savedProducts);
+  }, []);
+
+  const [popularToday, setPopularToday] = useState([]);
+  useEffect(() => {
+    async function loadPopularToday() {
       try {
-        const data = await getProducts();
-        setProducts(data);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
+        const data = await getPopularToday();
+        setPopularToday(data);
+      } catch (error) {
+        console.error(
+          "Failed to load popular products:",
+          error
+        );
       }
     }
 
-    loadProducts();
+    loadPopularToday();
   }, []);
 
-  const popularProducts = products.slice(0, 3);
+  useEffect(() => {
+    async function loadBreadOfTheDay() {
+      try {
+        const data = await getBreadOfTheDay();
+        setBreadOfTheDay(data);
+      } catch (error) {
+        console.error(
+          "Failed to load bread of the day:",
+          error
+        );
+      }
+    }
+
+    loadBreadOfTheDay();
+  }, []);
 
 function handleSearch() {
   const query = searchTerm.trim();
@@ -97,45 +121,101 @@ function handleSearch() {
           </div>
         </section>
 
-        {/* Popular Products */}
-        <section className="home-section">
-          <div className="section-heading">
-            <h2>Popular Breads</h2>
+        {breadOfTheDay && (
+  <section className="bread-of-the-day-section">
+    <div className="bread-of-the-day-image">
+      <img
+        src={
+          breadOfTheDay.image
+            ? breadOfTheDay.image.startsWith("http")
+              ? breadOfTheDay.image
+              : `${API_URL}${breadOfTheDay.image}`
+            : "/images/bread-placeholder.png"
+        }
+        alt={breadOfTheDay.name}
+      />
+    </div>
 
-            <Link to="/shop">
-              See all
-            </Link>
-          </div>
+    <div className="bread-of-the-day-content">
+      <span className="bread-of-the-day-label">
+        🍞 BREAD OF THE DAY
+      </span>
 
-          {loading && (
-            <p className="home-message">
-              Loading fresh bread...
-            </p>
-          )}
+      <h2>{breadOfTheDay.name}</h2>
 
-          {error && (
-            <p className="home-message error">
-              {error}
-            </p>
-          )}
+      <p>{breadOfTheDay.description}</p>
 
-          {!loading && !error && (
-            <div className="products-container">
-              {popularProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                />
-              ))}
-            </div>
-          )}
+      <div className="bread-of-the-day-bottom">
+        <strong>
+          ₦{Number(breadOfTheDay.price).toLocaleString()}
+        </strong>
 
-          {!loading && !error && popularProducts.length === 0 && (
-            <p className="home-message">
-              No bread available right now 🍞
-            </p>
-          )}
-        </section>
+        <Link
+          to={`/product/${breadOfTheDay.id}`}
+          className="bread-of-the-day-button"
+        >
+          View Bread
+        </Link>
+      </div>
+    </div>
+  </section>
+)}
+
+        {/* Popular Today */}
+{popularToday.length > 0 && (
+  <section className="popular-today-section">
+    <div className="popular-today-header">
+      <div>
+        <h2>🔥 Popular Today</h2>
+        <p>What everyone is enjoying today</p>
+      </div>
+
+      <Link
+        to="/shop"
+        className="popular-today-link"
+      >
+        View Shop
+      </Link>
+    </div>
+
+    <div className="popular-today-grid">
+      {popularToday.map((product) => (
+        <ProductCard
+          key={product.id}
+          product={product}
+        />
+      ))}
+    </div>
+  </section>
+)}
+
+{/* Recently Viewed */}
+{recentlyViewed.length > 0 && (
+  <section className="recently-viewed-section">
+    <div className="recently-viewed-header">
+      <div>
+        <h2>Recently Viewed</h2>
+        <p>Products you checked out recently</p>
+      </div>
+
+      <Link
+        to="/shop"
+        className="recently-viewed-link"
+      >
+        View Shop
+      </Link>
+    </div>
+
+    <div className="recently-viewed-grid">
+      {recentlyViewed.map((product) => (
+        <ProductCard
+          key={product.id}
+          product={product}
+        />
+      ))}
+    </div>
+  </section>
+)}
       </main>
 
       <BottomNav />

@@ -7,12 +7,15 @@ import {
   ChefHat,
   Truck,
   Home,
+  XCircle,
+  Receipt
 } from "lucide-react";
 
 import { Link, useParams } from "react-router-dom";
 
 import Header from "../../components/customer/Header";
 import BottomNav from "../../components/customer/BottomNav";
+import ReceiptComponent from "../../components/customer/Receipt";
 
 import { getOrder } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
@@ -23,50 +26,60 @@ import "./OrderTracking.css";
 function OrderTracking() {
 
   const { orderId } = useParams();
-
   const { user } = useAuth();
-
   const [order, setOrder] = useState(null);
-
   const [loading, setLoading] = useState(true);
-
   const [error, setError] = useState("");
+  const [statusChanged, setStatusChanged] = useState(false);
 
 
   useEffect(() => {
 
-    async function loadOrder() {
+  async function loadOrder() {
 
-      if (!user) {
-        setError("Please login to view this order.");
-        setLoading(false);
-        return;
+    if (!user) {
+      setError("Please login to view this order.");
+      setLoading(false);
+      return;
+    }
+
+    try {
+
+      const data = await getOrder(orderId);
+
+      if (order && data.status !== order.status) {
+        setStatusChanged(false);
+
+        setTimeout(() => {
+          setStatusChanged(true);
+        }, 50);
       }
 
-      try {
+      setOrder(data);
 
-        const data = await getOrder(
-          orderId
-        );
+      setError("");
 
-        setOrder(data);
+    } catch (err) {
 
-      } catch (err) {
+      setError(err.message);
 
-        setError(err.message);
+    } finally {
 
-      } finally {
-
-        setLoading(false);
-
-      }
+      setLoading(false);
 
     }
 
+  }
+
+  loadOrder();
+
+  const interval = setInterval(() => {
     loadOrder();
+  }, 5000);
 
-  }, [user, orderId]);
+  return () => clearInterval(interval);
 
+}, [user, orderId]);
 
   function formatDate(dateString) {
 
@@ -85,12 +98,31 @@ function OrderTracking() {
 
 
   function getTrackingSteps(status) {
-    const statusMap = {
-      Pending: 0,
-      Preparing: 2,
-      "Out for Delivery": 3,
-      Delivered: 4,
-    };
+
+    if (status === "Cancelled") {
+        return [
+          {
+            title: "Order Placed",
+            description: "Your order was received.",
+            icon: Check,
+            completed: true,
+            active: false,
+          },
+          {
+            title: "Order Cancelled",
+            description: "This order has been cancelled.",
+            icon: XCircle,
+            completed: false,
+            active: true,
+          },
+        ];
+      }
+        const statusMap = {
+          Pending: 0,
+          Preparing: 2,
+          "Out for Delivery": 3,
+          Delivered: 4,
+        };
 
     const currentIndex = statusMap[status] ?? 0;
 
@@ -132,75 +164,6 @@ function OrderTracking() {
       active: index === currentIndex,
     }));
   }
-//   function getTrackingSteps(status) {
-
-//     const statuses = [
-//   "Pending",
-//   "Preparing",
-//   "Out for Delivery",
-//   "Delivered"
-// ];
-
-//     const currentIndex =
-//       statuses.indexOf(status);
-
-
-//     const steps = [
-//       {
-//         title: "Order Placed",
-//         description: "Your order has been received.",
-//         icon: Check
-//       },
-//       {
-//         title: "Order Confirmed",
-//         description:
-//           "Your order has been confirmed by the bakery.",
-//         icon: Check
-//       },
-//       {
-//         title: "Preparing Your Bread",
-//         description:
-//           "Your fresh bread is being prepared.",
-//         icon: ChefHat
-//       },
-//       {
-//         title: "Out for Delivery",
-//         description:
-//           "Your order is on its way to you.",
-//         icon: Truck
-//       },
-//       {
-//         title: "Delivered",
-//         description:
-//           "Enjoy your fresh LadhiBread!",
-//         icon: Home
-//       }
-//     ];
-
-
-//     return steps.map((step, index) => {
-
-//       let completed = false;
-//       let active = false;
-
-//       if (currentIndex >= index + 1) {
-//         completed = true;
-//       }
-
-//       if (currentIndex === index) {
-//         active = true;
-//       }
-
-//       return {
-//         ...step,
-//         completed,
-//         active
-//       };
-
-//     });
-
-//   }
-
 
   if (loading) {
 
@@ -305,9 +268,25 @@ function OrderTracking() {
         <section className="current-status-card">
 
           <div className="current-status-icon">
+            {order.status === "Pending" && (
+              <Package size={27} />
+            )}
 
-            <Truck size={27} />
+            {order.status === "Preparing" && (
+              <ChefHat size={27} />
+            )}
 
+            {order.status === "Out for Delivery" && (
+              <Truck size={27} />
+            )}
+
+            {order.status === "Delivered" && (
+              <Home size={27} />
+            )}
+
+            {order.status === "Cancelled" && (
+              <XCircle size={27} />
+            )}
           </div>
 
 
@@ -322,7 +301,9 @@ function OrderTracking() {
             <span>
               {order.status === "Delivered"
                 ? "Your fresh bread has arrived! 🍞"
-                : "Your fresh bread is on its way!"}
+                : order.status === "Cancelled"
+                ? "This order has been cancelled."
+                : "Your fresh bread is being prepared for you."}
             </span>
 
           </div>
@@ -362,8 +343,12 @@ function OrderTracking() {
 
                   <div
                     className={
-                      step.active
-                        ? "tracking-step active"
+                      order.status === "Cancelled"
+                        ? "tracking-step cancelled"
+                        : step.active
+                        ? `tracking-step active ${
+                            statusChanged ? "status-changed" : ""
+                          }`
                         : step.completed
                         ? "tracking-step completed"
                         : "tracking-step"
@@ -505,6 +490,13 @@ function OrderTracking() {
             </strong>
 
           </div>
+          <button
+            className="tracking-receipt-button"
+            onClick={() => window.print()}
+          >
+            <Receipt size={17} />
+            Print / Save Receipt
+          </button>
 
         </section>
 
@@ -517,6 +509,9 @@ function OrderTracking() {
         </Link>
 
       </main>
+       <div className="tracking-print-receipt">
+            <ReceiptComponent order={order} />
+          </div>
 
 
       <BottomNav />

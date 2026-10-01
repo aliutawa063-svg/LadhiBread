@@ -6,10 +6,9 @@ from datetime import datetime, timedelta, timezone
 from pydantic import BaseModel
 from fastapi import UploadFile, File
 import os
-
 import uuid
-import cloudinary
-import cloudinary.uploader
+import shutil
+
 from app.auth.dependencies import get_current_admin
 
 from app.models.user import User
@@ -20,12 +19,6 @@ from app.models.notification import Notification
 router = APIRouter(
     prefix="/api/admin",
     tags=["Admin"]
-)
-
-cloudinary.config(
-    cloud_name=os.getenv("CLOUDINARY_CLOUD_NAME"),
-    api_key=os.getenv("CLOUDINARY_API_KEY"),
-    api_secret=os.getenv("CLOUDINARY_API_SECRET"),
 )
 
 def get_db():
@@ -678,16 +671,30 @@ def upload_product_image(
             detail="Only JPG, PNG and WEBP images are allowed"
         )
 
-    extension = (image.filename or "image.jpg").split(".")[-1]
-    filename = f"{uuid.uuid4()}.{extension}"
-
-    upload_result = cloudinary.uploader.upload(
-        image.file,
-        folder="ladhibread/products"
+    extension = (
+        (image.filename or "image.jpg")
+        .split(".")[-1]
+        .lower()
     )
 
-    product.image = upload_result["secure_url"]
-    
+    filename = f"{uuid.uuid4()}.{extension}"
+
+    upload_dir = "app/static/images"
+    os.makedirs(upload_dir, exist_ok=True)
+
+    file_path = os.path.join(
+        upload_dir,
+        filename
+    )
+
+    with open(file_path, "wb") as buffer:
+        shutil.copyfileobj(
+            image.file,
+            buffer
+        )
+
+    product.image = f"/images/{filename}"
+
     db.commit()
     db.refresh(product)
 

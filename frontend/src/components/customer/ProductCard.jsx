@@ -16,6 +16,8 @@ function ProductCard({ product }) {
 
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [wishlistLoading, setWishlistLoading] = useState(false);
+  const [showWishlistCelebration, setShowWishlistCelebration] =
+  useState(false);
 
   const isOutOfStock =
     product.stock === 0 || !product.is_available;
@@ -58,7 +60,13 @@ function ProductCard({ product }) {
         setIsWishlisted(false);
       } else {
         await addToWishlist(product.id);
-        setIsWishlisted(true);
+setIsWishlisted(true);
+
+setShowWishlistCelebration(true);
+
+setTimeout(() => {
+  setShowWishlistCelebration(false);
+}, 1800);
       }
     } catch (error) {
       alert(error.message);
@@ -100,6 +108,12 @@ function ProductCard({ product }) {
             fill={isWishlisted ? "currentColor" : "none"}
           />
         </button>
+        {showWishlistCelebration && (
+          <div className="wishlist-celebration">
+            <Heart size={13} fill="currentColor" />
+            <span>Added to your favourites</span>
+          </div>
+        )}
       </div>
 
       <div className="product-info">

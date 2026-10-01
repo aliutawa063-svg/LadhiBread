@@ -48,6 +48,7 @@ function PaymentCallback() {
           data.payment_status === "Paid"
         ) {
 
+          
           setStatus("success");
 
           setMessage(
@@ -58,7 +59,8 @@ function PaymentCallback() {
 
             navigate("/order-success", {
               state: {
-                orderId: data.order_id
+                orderId: data.order_id,
+                 orderCount: data.order_count
               }
             });
 

@@ -16,6 +16,9 @@ import { sendPromotionNotification, getPromotionRecipientCount,
 } from "../../services/api";
 
 import "./AdminNotifications.css";
+const notificationSound = new Audio(
+  "/sounds/notification.mp3"
+);
 
 function AdminNotifications() {
 
@@ -33,8 +36,29 @@ function AdminNotifications() {
     useEffect(() => {
   async function loadAdminNotifications() {
     try {
-      const data = await getAdminNotifications();
-      setNotifications(data);
+     const data = await getAdminNotifications();
+
+      setNotifications((current) => {
+        const oldUnread = current.filter(
+          (item) => !item.is_read
+        ).length;
+
+        const newUnread = data.filter(
+          (item) => !item.is_read
+        ).length;
+
+        const soundEnabled =
+          localStorage.getItem(
+            "ladhibread_admin_notification_sound"
+          ) !== "off";
+
+        if (newUnread > oldUnread && soundEnabled) {
+          notificationSound.currentTime = 0;
+          notificationSound.play().catch(() => {});
+        }
+
+        return data;
+      });
     } catch (error) {
       console.error(
         "Failed to load admin notifications:",
@@ -49,7 +73,7 @@ function AdminNotifications() {
 
   const interval = setInterval(
     loadAdminNotifications,
-    15000
+    5000
   );
 
   return () => clearInterval(interval);

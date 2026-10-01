@@ -23,7 +23,6 @@ import {
 
 import "./Notifications.css";
 
-
 function Notifications() {
     const navigate = useNavigate();
 
@@ -36,8 +35,7 @@ function Notifications() {
       setLoading(true);
 
       const data = await getNotifications();
-
-      setNotifications(data);
+        setNotifications(data);
 
     } catch (error) {
       console.error(
@@ -51,9 +49,15 @@ function Notifications() {
 
 
   useEffect(() => {
-    loadNotifications();
-  }, []);
+      loadNotifications();
 
+      const interval = setInterval(() => {
+        loadNotifications();
+      }, 10000
+    );
+
+      return () => clearInterval(interval);
+    }, []);
 
   async function handleMarkAsRead(notification) {
   try {

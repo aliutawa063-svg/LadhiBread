@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+from sqlalchemy import func
 
 from app.database import SessionLocal
 from app.models.cart import CartItem
@@ -151,7 +152,13 @@ def create_order(
         db.delete(cart_item)
 
     db.commit()
-
+    order_count = (
+        db.query(Order)
+        .filter(
+            Order.user_id == current_user.id
+        )
+        .count()
+    )
     return {
         "message": "Order created successfully",
         "order": {
@@ -162,7 +169,8 @@ def create_order(
             "delivery_address": new_order.delivery_address,
             "status": new_order.status,
             "payment_status": new_order.payment_status,
-            "created_at": new_order.created_at
+            "created_at": new_order.created_at,
+            "order_count": order_count
         }
     }
 
@@ -217,6 +225,69 @@ def get_user_orders(
 
     return result
 
+@router.get("/popular/today")
+def get_popular_today(
+    db: Session = Depends(get_db)
+):
+    from datetime import datetime, timedelta
+
+    today = datetime.utcnow().date()
+
+    start_of_day = datetime.combine(today, datetime.min.time())
+    start_of_next_day = start_of_day + timedelta(days=1)
+
+    popular_items = (
+        db.query(
+            OrderItem.product_id,
+            OrderItem.product_name,
+            func.sum(OrderItem.quantity).label("total_sold")
+        )
+        .join(
+            Order,
+            Order.id == OrderItem.order_id
+        )
+        .filter(
+            Order.created_at >= start_of_day,
+            Order.created_at < start_of_next_day,
+            Order.payment_status == "Paid"
+        )
+        .group_by(
+            OrderItem.product_id,
+            OrderItem.product_name
+        )
+        .order_by(
+            func.sum(OrderItem.quantity).desc()
+        )
+        .limit(4)
+        .all()
+    )
+
+    result = []
+
+    for item in popular_items:
+
+        product = (
+            db.query(Product)
+            .filter(Product.id == item.product_id)
+            .first()
+        )
+
+        if not product:
+            continue
+
+        result.append({
+            "id": product.id,
+            "name": product.name,
+            "category": product.category,
+            "description": product.description,
+            "price": product.price,
+            "image": product.image,
+            "stock": product.stock,
+            "is_available": product.is_available,
+            "total_sold": item.total_sold
+        })
+
+    return result
 
 @router.get("/{order_id}")
 def get_order(
@@ -251,6 +322,7 @@ def get_order(
     return {
         "id": order.id,
         "total_amount": order.total_amount,
+        "customer_name": current_user.name,
         "delivery_method": order.delivery_method,
         "delivery_address": order.delivery_address,
         "status": order.status,
