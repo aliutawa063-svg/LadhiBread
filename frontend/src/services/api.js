@@ -34,18 +34,16 @@ async function adminFetch(url, options = {}) {
   return response;
 }
 
+
 export async function registerUser(userData) {
-  const params = new URLSearchParams();
-
-  params.append("name", userData.name);
-  params.append("email", userData.email);
-  params.append("phone", userData.phone);
-  params.append("password", userData.password);
-
   const response = await fetch(
-    `${API_URL}/api/auth/register?${params.toString()}`,
+    `${API_URL}/api/auth/register`,
     {
       method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(userData),
     }
   );
 
@@ -60,42 +58,38 @@ export async function registerUser(userData) {
   return data;
 }
 
-export async function loginUser(
-  email,
-  password
-) {
-  const params = new URLSearchParams();
 
-  params.append("email", email);
-  params.append("password", password);
-
+export async function loginUser(email, password) {
   const response = await fetch(
-    `${API_URL}/api/auth/login?${params.toString()}`,
+    `${API_URL}/api/auth/login`,
     {
       method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email, password }),
     }
   );
 
   const data = await response.json();
 
   if (!response.ok) {
-    throw new Error(
-      data.detail || "Login failed"
-    );
+    throw new Error(data.detail || "Login failed");
   }
 
   return data;
 }
 
+
 export async function forgotPassword(email) {
-  const params = new URLSearchParams();
-
-  params.append("email", email);
-
   const response = await fetch(
-    `${API_URL}/api/auth/forgot-password?${params.toString()}`,
+    `${API_URL}/api/auth/forgot-password`,
     {
       method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email }),
     }
   );
 
@@ -109,7 +103,6 @@ export async function forgotPassword(email) {
 
   return data;
 }
-
 
 export async function resetPassword(
   token,

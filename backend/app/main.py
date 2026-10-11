@@ -23,6 +23,7 @@ from app.routers.notifications import router as notifications_router
 from app.routers import admin
 
 app = FastAPI(title="LadhiBread API")
+
 app.mount(
     "/images",
     StaticFiles(directory="app/static/images"),
@@ -40,10 +41,17 @@ app.include_router(notifications_router)
 
 Base.metadata.create_all(bind=engine)
 
+
 origins = [
     "http://localhost:5173",
-    os.getenv("FRONTEND_URL"),
+    "https://ladhibread.netlify.app",
 ]
+
+frontend_url = os.getenv("FRONTEND_URL")
+
+if frontend_url and frontend_url.rstrip("/") not in origins:
+    origins.append(frontend_url.rstrip("/"))
+
 
 app.add_middleware(
     CORSMiddleware,

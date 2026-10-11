@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 from sqlalchemy.orm import Session
 from typing import cast
 import secrets
@@ -42,16 +42,29 @@ def get_db():
     finally:
         db.close()
 
+class RegisterRequest(BaseModel):
+    name: str
+    email: EmailStr
+    phone: str
+    password: str
+
+
+class LoginRequest(BaseModel):
+    email: str
+    password: str
+
+
+class ForgotPasswordRequest(BaseModel):
+    email: str
+
 
 @router.post("/register")
 def register(
-    name: str,
-    email: str,
-    phone: str,
-    password: str,
+    data: RegisterRequest,
     db: Session = Depends(get_db)
 ):
-    email = email.strip().lower()
+    email = str(data.email).strip().lower()
+
     existing_user = (
         db.query(User)
         .filter(User.email == email)
@@ -64,12 +77,12 @@ def register(
             detail="Email already registered"
         )
 
-    hashed_password = hash_password(password)
+    hashed_password = hash_password(data.password)
 
     new_user = User(
-        name=name,
+        name=data.name.strip(),
         email=email,
-        phone=phone,
+        phone=data.phone.strip(),
         password=hashed_password
     )
 
@@ -88,31 +101,25 @@ def register(
     }
 
 
+
 @router.post("/login")
 def login(
-    email: str,
-    password: str,
+    data: LoginRequest,
     db: Session = Depends(get_db)
 ):
-    email = email.strip().lower()
+    email = data.email.strip().lower()
+    password = data.password
+
     user = (
         db.query(User)
         .filter(User.email == email)
         .first()
     )
 
-    if not user:
-        raise HTTPException(
-            status_code=401,
-            detail="Invalid email or password"
-        )
-
-    password_correct = verify_password(
+    if not user or not verify_password(
         password,
         cast(str, user.password)
-    )
-
-    if not password_correct:
+    ):
         raise HTTPException(
             status_code=401,
             detail="Invalid email or password"
@@ -133,6 +140,7 @@ def login(
             "phone": user.phone
         }
     }
+
 
 @router.put("/profile")
 def update_profile(
@@ -188,14 +196,17 @@ def update_profile(
     }
 
 # forgot password
+
 @router.post("/forgot-password")
 def forgot_password(
-    email: str,
+    data: ForgotPasswordRequest,
     db: Session = Depends(get_db)
 ):
+    email = data.email.strip().lower()
+
     user = (
         db.query(User)
-        .filter(User.email == email.strip().lower())
+        .filter(User.email == email)
         .first()
     )
 
