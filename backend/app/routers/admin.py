@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import func
 from sqlalchemy.orm import Session
+from sqlalchemy.exc import IntegrityError
 from app.database import SessionLocal
 from datetime import datetime, timedelta, timezone
 from pydantic import BaseModel
@@ -776,7 +777,8 @@ def get_admin_product(
         "created_at": product.created_at
     }
 
-    # Delete admin product
+
+# Delete admin product
 @router.delete("/products/{product_id}")
 def delete_admin_product(
     product_id: int,
@@ -795,13 +797,49 @@ def delete_admin_product(
             detail="Product not found"
         )
 
-    db.delete(product)
-    db.commit()
+    try:
+        db.delete(product)
+        db.commit()
 
-    return {
-        "message": "Product deleted successfully"
-    }
+        return {
+            "message": "Product deleted successfully"
+        }
 
+    except IntegrityError as error:
+        db.rollback()
+
+        # Only use the fallback for foreign-key violations
+        if getattr(error.orig, "pgcode", None) != "23503":
+            raise HTTPException(
+                status_code=500,
+                detail="Could not delete product due to a database error."
+            )
+
+        product = (
+            db.query(Product)
+            .filter(Product.id == product_id)
+            .first()
+        )
+
+        if not product:
+            raise HTTPException(
+                status_code=404,
+                detail="Product not found"
+            )
+
+        product.stock = 0
+        product.is_available = False
+        db.commit()
+
+        return {
+            "message": (
+                "Product marked unavailable because it is "
+                "referenced by existing records."
+            ),
+            "product_id": product.id,
+            "is_available": product.is_available
+        }
+    
 # promotion notification
 @router.get("/notifications/promotion/recipients")
 def get_promotion_recipient_count(
