@@ -122,10 +122,11 @@ const matchesSearch =
           <option>All Categories</option>
           <option>Butter Bread</option>
           <option>Healthy Bread</option>
-          <option>Special Bread</option>
           <option>Family Bread</option>
           <option>Sliced Bread</option>
           <option>Sweet Bread</option>
+          <option>Sardine Bread</option>
+          <option>Coconut Bread</option>
         </select>
 
        <select

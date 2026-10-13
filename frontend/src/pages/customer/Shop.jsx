@@ -16,8 +16,9 @@ const categories = [
   "Family Bread",
   "Butter Bread",
   "Sweet Bread",
-  "Special Bread",
   "Healthy Bread",
+  "Sardine Bread",
+  "Coconut Bread",
 ];
 
 

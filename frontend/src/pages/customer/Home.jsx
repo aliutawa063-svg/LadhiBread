@@ -28,7 +28,7 @@ const categories = [
     icon: "🥖",
   },
   {
-    name: "Special Bread",
+    name: "Sardine Bread",
     icon: "🥐",
   },
 ];

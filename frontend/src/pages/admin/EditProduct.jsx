@@ -174,7 +174,8 @@ if (error) {
                 <option>Sliced Bread</option>
                 <option>Sweet Bread</option>
                 <option>Healthy Bread</option>
-                <option>Special Bread</option>
+                <option>Sardine Bread</option>
+                <option>Coconut Bread</option>
               </select>
 
             </div>
