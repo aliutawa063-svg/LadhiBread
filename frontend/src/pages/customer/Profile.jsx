@@ -24,6 +24,12 @@ function Profile() {
         isLoggedIn,
         logout,
       } = useAuth();
+  const profilePictureUrl = user?.profile_picture
+    ? user.profile_picture.startsWith("http")
+      ? user.profile_picture
+      : `${import.meta.env.VITE_API_URL}${user.profile_picture}`
+    : null;
+
   return (
     <div className="profile-page">
 
@@ -36,9 +42,9 @@ function Profile() {
         <section className="profile-header">
 
           <div className="profile-avatar">
-            {isLoggedIn && user?.profile_picture ? (
+            {isLoggedIn && profilePictureUrl ? (
               <img
-                src={user.profile_picture}
+                src={profilePictureUrl}
                 alt="Profile"
               />
             ) : (

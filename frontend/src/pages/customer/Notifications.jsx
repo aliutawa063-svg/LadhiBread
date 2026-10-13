@@ -194,7 +194,7 @@ async function handleDelete(notificationId) {
         <div className="notifications-top">
 
           <Link
-            to="/"
+            to="/home"
             className="notifications-back"
           >
             <ArrowLeft size={18} />
